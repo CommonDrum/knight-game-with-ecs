@@ -1,10 +1,7 @@
 #include "raylib.h"
-
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
-
 #include "ui.h"
-
 #include "stdio.h"
 
 void Input()
@@ -37,8 +34,15 @@ void ai()
     }
 }
 
+
+
 int main(void)
 {
+    Camera2D camera = {0};
+    camera.target = (Vector2){600, 300};
+    camera.offset = (Vector2){screenWidth / 2.0f, screenHeight / 2.0f};
+    camera.rotation = 0.0f;
+    camera.zoom = 1.0f;
 
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
@@ -53,11 +57,11 @@ int main(void)
 
         BeginDrawing();
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
+        BeginMode2D(camera);
 
         DrawwGrid(screenWidth/2 - (GRID_SIZE_X*GRID_CELL_SIZE)/2,screenHeight - 250);
 
         DrawChosen();
-
         EndDrawing();
     }
 
