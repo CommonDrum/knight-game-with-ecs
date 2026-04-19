@@ -19,16 +19,17 @@ void InitGridPositions(void)
 
 static void DrawUnitSprite(Texture2D tex, int px, int py, unsigned char alpha)
 {
-    int frameCount = tex.width / SPRITE_FRAME_SIZE;
+    int frameSize = tex.height;
+    int frameCount = tex.width / frameSize;
     int frame = animFrame % frameCount;
-    Rectangle src = {frame * SPRITE_FRAME_SIZE, 0, SPRITE_FRAME_SIZE, SPRITE_FRAME_SIZE};
+    Rectangle src = {frame * frameSize, 0, frameSize, frameSize};
     Rectangle dst = {px, py, GRID_CELL_SIZE, GRID_CELL_SIZE};
     DrawTexturePro(tex, src, dst, (Vector2){0, 0}, 0.0f, (Color){255, 255, 255, alpha});
 }
 
 static void DrawHealthDots(Unit *u)
 {
-    int dots = (u->type == SWORD) ? SWORD_DOTS : ARCHER_DOTS;
+    int dots = GetDots(u->type);
     int dotR = 2;
     int dotSpacing = dotR * 2 + 2;
     int totalW = dots * dotSpacing - 2;
@@ -54,7 +55,7 @@ static void DrawHealthDots(Unit *u)
     }
 }
 
-static void DrawGameGrid(int x, int y, const char *label)
+static void DrawGameGrid(int x, int y, const char *label, int team)
 {
     DrawText(label, x, y - 24, 20, LIGHTGRAY);
 
@@ -64,20 +65,14 @@ static void DrawGameGrid(int x, int y, const char *label)
         {
             int px = x + cx * GRID_CELL_SIZE;
             int py = y + cy * GRID_CELL_SIZE;
+
+            if (hoverTeam == team && cx == hoverCellX && cy == hoverCellY)
+            {
+                DrawRectangle(px, py, GRID_CELL_SIZE, GRID_CELL_SIZE, (Color){255, 255, 255, 40});
+            }
+
             DrawRectangleLines(px, py, GRID_CELL_SIZE, GRID_CELL_SIZE, DARKGRAY);
         }
-    }
-}
-
-static void DrawPlayerGridWithHover(void)
-{
-    DrawGameGrid(playerGridX, playerGridY, "PLAYER");
-
-    if (hoverCellX >= 0 && hoverCellY >= 0)
-    {
-        int px = playerGridX + hoverCellX * GRID_CELL_SIZE;
-        int py = playerGridY + hoverCellY * GRID_CELL_SIZE;
-        DrawRectangle(px, py, GRID_CELL_SIZE, GRID_CELL_SIZE, (Color){255, 255, 255, 40});
     }
 }
 
@@ -95,20 +90,28 @@ static void DrawUnits(void)
     }
 }
 
+static void DrawUnitBtn(const char *label, UnitType type, int y)
+{
+    Color bg = (chosen == type) ? (Color){100, 100, 200, 255} : DARKGRAY;
+    DrawRectangle(PANEL_X, y, PANEL_BTN_W, PANEL_BTN_H, bg);
+    DrawText(label, PANEL_X + 6, y + 9, 14, WHITE);
+}
+
 static void DrawUnitPanel(void)
 {
-    DrawText("UNITS", PANEL_X, PANEL_Y - 30, 20, WHITE);
+    DrawText("UNITS", PANEL_X, PANEL_Y - 26, 18, WHITE);
 
-    Color swordBg = (chosen == SWORD) ? RED : DARKGRAY;
-    DrawRectangle(PANEL_X, PANEL_Y, PANEL_BTN_W, PANEL_BTN_H, swordBg);
-    DrawText("Sword [A]", PANEL_X + 8, PANEL_Y + 12, 16, WHITE);
+    int y = PANEL_Y;
+    DrawUnitBtn("Sword [A]", SWORD, y);
+    y += PANEL_BTN_H + PANEL_BTN_GAP;
+    DrawUnitBtn("Archer [S]", ARCHER, y);
+    y += PANEL_BTN_H + PANEL_BTN_GAP;
+    DrawUnitBtn("Lancer [D]", LANCER, y);
+    y += PANEL_BTN_H + PANEL_BTN_GAP;
+    DrawUnitBtn("Pawn [F]", PAWN, y);
+    y += PANEL_BTN_H + PANEL_BTN_GAP;
 
-    int archerY = PANEL_Y + PANEL_BTN_H + PANEL_BTN_GAP;
-    Color archerBg = (chosen == ARCHER) ? GREEN : DARKGRAY;
-    DrawRectangle(PANEL_X, archerY, PANEL_BTN_W, PANEL_BTN_H, archerBg);
-    DrawText("Archer [S]", PANEL_X + 4, archerY + 12, 16, WHITE);
-
-    DrawText(TextFormat("Placed: %d", unitCount), PANEL_X, archerY + PANEL_BTN_H + 20, 16, WHITE);
+    DrawText(TextFormat("Units: %d", unitCount), PANEL_X, y + 6, 14, WHITE);
 }
 
 void DrawUI(void)
@@ -117,8 +120,8 @@ void DrawUI(void)
 
     if (!state)
     {
-        DrawGameGrid(enemyGridX, enemyGridY, "ENEMY");
-        DrawPlayerGridWithHover();
+        DrawGameGrid(enemyGridX, enemyGridY, "ENEMY", 1);
+        DrawGameGrid(playerGridX, playerGridY, "PLAYER", 0);
         DrawUnitPanel();
     }
 
