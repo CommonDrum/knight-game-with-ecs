@@ -29,16 +29,16 @@ void DrawChosen()
     }
 }
 
-bool check_overlap(Vector2 a, Vector2 b)
+bool check_overlap(Vector2 mouse, Vector2 cell)
 {
     return (
-        a.x + GRID_CELL_SIZE >= b.x &&
-        a.x <= b.x &&
-        a.y + GRID_CELL_SIZE <= b.y &&
-        a.y >= b.y);
+        mouse.x >= cell.x &&
+        mouse.x <  cell.x + GRID_CELL_SIZE &&
+        mouse.y >= cell.y &&
+        mouse.y <  cell.y + GRID_CELL_SIZE);
 }
 
-void DrawwGrid(int x, int y)
+void DrawGameGrid(int x, int y)
 {
     Vector2 mouse = GetScreenToWorld2D(GetMousePosition(),camera);
 
