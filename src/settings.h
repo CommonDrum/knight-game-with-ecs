@@ -35,3 +35,5 @@ typedef struct{
 }Unit;
 
 Unit units[10];
+
+Camera2D camera;
