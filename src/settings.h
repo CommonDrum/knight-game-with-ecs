@@ -6,6 +6,7 @@
 #define GRID_SIZE_X 10
 #define GRID_SIZE_Y 6
 #define GRID_CELL_SIZE 32
+Vector2 highlightedField = {0,0};
 
 typedef enum
 {

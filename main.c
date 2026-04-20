@@ -32,7 +32,7 @@ int main(void)
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
         BeginMode2D(camera);
 
-        DrawGameGrid(gridPos.x,gridPos.y);
+        DrawGameGrid(gridPos.x, gridPos.y);
 
         DrawChosen();
         EndDrawing();

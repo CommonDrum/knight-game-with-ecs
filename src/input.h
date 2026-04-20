@@ -16,9 +16,10 @@ void Input()
         chosen = ARCHER;
     } if (IsKeyPressed(KEY_SPACE)) { state = !state; }
 
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && unit_counter < 10)
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && unit_counter < 10 && highlightedField.x != 0 && highlightedField.y != 0)
     {
-        units[unit_counter].pos = mouse;
+
+        units[unit_counter].pos = highlightedField;
         units[unit_counter].type = chosen;
 
         unit_counter++;

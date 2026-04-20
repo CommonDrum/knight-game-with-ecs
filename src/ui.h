@@ -46,10 +46,14 @@ void DrawGameGrid(int x, int y)
     {
         for (int c = 0; c <= GRID_SIZE_X; c++)
         {
+            Vector2 field = {0,0};
             Vector2 pos = {x + (GRID_CELL_SIZE*c), y + (GRID_CELL_SIZE*r)};
+            
             if (check_overlap(mouse,pos))
             {
-                DrawCircle(pos.x + GRID_CELL_SIZE/2 ,pos.y +GRID_CELL_SIZE/2 ,10,BLACK);
+                field = (Vector2){pos.x + GRID_CELL_SIZE/2 ,pos.y +GRID_CELL_SIZE/2};
+                DrawCircle(field.x, field.y,10,BLACK);
+                highlightedField = field;
             }
             DrawLine(x + (GRID_CELL_SIZE*c),y,x + (GRID_CELL_SIZE*c),y + (GRID_CELL_SIZE * GRID_SIZE_Y),BLACK); //Vertical
 
