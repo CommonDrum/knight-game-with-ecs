@@ -1,6 +1,5 @@
 #include <raylib.h>
-#include "settings.h"
-#define UNIT_SIZE  16
+#include "game.h"
 
 void DrawChosen()
 {
@@ -13,15 +12,15 @@ void DrawChosen()
         DrawCircle(ICON_SIZE, ICON_SIZE, ICON_SIZE / 4, GREEN);
     }
 
-    for (int i = 0; i < 10; i++)
+    for (int i = 0; i < MAX_UNIT; i++)
     {
-        switch (units[i].type)
+        switch (allayUnits[i].type)
         {
         case ARCHER:
-            DrawCircle(units[i].pos.x, units[i].pos.y, ICON_SIZE / 4, GREEN);
+            DrawCircle(allayUnits[i].postion.x, allayUnits[i].postion.y, ICON_SIZE / 4, GREEN);
             break;
         case SWORD:
-            DrawRectangle(units[i].pos.x, units[i].pos.y, units[i].pos.x + UNIT_SIZE, units[i].pos.y - UNIT_SIZE, RED);
+            DrawRectangle(allayUnits[i].postion.x - UNIT_SIZE / 2, allayUnits[i].postion.y - UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, RED);
             break;
         default:
             break;

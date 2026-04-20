@@ -1,11 +1,15 @@
 #pragma once
 
 #include <raylib.h>
+#include "unit.h"
 
 #define ICON_SIZE 50
 #define GRID_SIZE_X 10
 #define GRID_SIZE_Y 6
 #define GRID_CELL_SIZE 32
+#define MAX_UNIT 32
+#define UNIT_SIZE  16
+
 Vector2 highlightedField = {0,0};
 
 typedef enum
@@ -21,20 +25,10 @@ const int screenHeight = 800;
 
 int unit_counter = 0;
 
-typedef enum
-{
-    SWORD,
-    ARCHER,
-    NONE,
-} UnitType;
-
 UnitType chosen = ARCHER;
 
-typedef struct{
-    UnitType type;
-    Vector2 pos;
-}Unit;
+Unit allayUnits[MAX_UNIT];
+Unit enemyUnits[MAX_UNIT];
 
-Unit units[10];
 
 Camera2D camera;

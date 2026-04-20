@@ -8,6 +8,9 @@
 
 int main(void)
 {
+    Unit enemy = {(Vector2){500,100}, (Vector2){0,0}, 100, ARCHER};
+    enemyUnits[0] = enemy;
+
     camera = (Camera2D){0};
     camera.target = (Vector2){600, 300};
     camera.offset = (Vector2){screenWidth / 2.0f, screenHeight / 2.0f};
@@ -23,7 +26,7 @@ int main(void)
     while (!WindowShouldClose())
     {
         Input();
-        if (state)
+        if (true)
         {
             ai();
         }
