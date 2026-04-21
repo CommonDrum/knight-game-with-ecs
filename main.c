@@ -1,6 +1,7 @@
 #include "raylib.h"
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
+#include "game.h"
 #include "ui.h"
 #include "stdio.h"
 #include "ai.h"
@@ -8,7 +9,7 @@
 
 int main(void)
 {
-    Unit enemy = {(Vector2){500,100}, (Vector2){0,0}, 100, ARCHER};
+    Unit enemy = {(Vector2){500,100}, ARCHER};
     enemyUnits[0] = enemy;
 
     camera = (Camera2D){0};

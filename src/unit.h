@@ -10,7 +10,11 @@ typedef enum
 
 typedef struct {
     Vector2 postion;
-    Vector2 heading;
     UnitType type;
-    int health;
 } Unit;
+
+typedef struct {
+    int health;
+}UnitAttributes;
+ 
+UnitAttributes GetAttributes(UnitType);

@@ -10,25 +10,25 @@
 #define MAX_UNIT 32
 #define UNIT_SIZE  16
 
-Vector2 highlightedField = {0,0};
-
 typedef enum
 {
     START,
     STOP,
 } State;
 
-bool state = false;
+extern Vector2 highlightedField;
 
-const int screenWidth = 1200;
-const int screenHeight = 800;
+extern bool state;
 
-int unit_counter = 0;
+extern const int screenWidth;
+extern const int screenHeight;
 
-UnitType chosen = ARCHER;
+extern int unit_counter;
 
-Unit allayUnits[MAX_UNIT];
-Unit enemyUnits[MAX_UNIT];
+extern UnitType chosen;
+
+extern Unit allayUnits[MAX_UNIT];
+extern Unit enemyUnits[MAX_UNIT];
 
 
-Camera2D camera;
+extern Camera2D camera;
