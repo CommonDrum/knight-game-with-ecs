@@ -2,6 +2,7 @@
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
 #include "game.h"
+#include "render.h"
 #include "ui.h"
 #include "stdio.h"
 #include "ai.h"
@@ -39,6 +40,7 @@ int main(void)
         DrawGameGrid(gridPos.x, gridPos.y);
 
         DrawChosen();
+        draw_enemies();
         EndDrawing();
     }
 
