@@ -13,26 +13,21 @@
 #define GRID_SIZE_Y     6
 #define GRID_CELL_SIZE  32
 
-typedef enum
-{
-    SCREEN_GAMEPLAY,
-} GameScreen;
-
 typedef struct
 {
-    Camera2D   camera;
-    GameScreen currentScreen;
+    Camera2D camera;
 
-    Vector2    gridOrigin;       // world-space top-left of the grid
-    Vector2    highlightedCell;  // world-space center of the cell under the mouse
-    bool       hasHighlight;     // true while the mouse is over a valid cell
+    Vector2  gridOrigin;
+    Vector2  highlightedCell;
+    bool     hasHighlight;
 
-    UnitType   selectedUnitType;
-    int        allyCount;
-    Unit       allyUnits[MAX_UNITS];
-    int        enemyCount;
-    Unit       enemyUnits[MAX_UNITS];
+    UnitType selectedUnitType;
+    int      allyCount;
+    Unit     allyUnits[MAX_UNITS];
+    int      enemyCount;
+    Unit     enemyUnits[MAX_UNITS];
 } GameState;
 
-void InitGame(GameState* game);
-void ShutdownGame(GameState* game);
+extern GameState game;
+
+void InitGame(void);

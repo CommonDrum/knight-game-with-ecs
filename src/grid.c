@@ -1,17 +1,18 @@
 #include "grid.h"
+#include "game.h"
 
-Vector2 GridCellCenter(const GameState* game, int col, int row)
+Vector2 GridCellCenter(int col, int row)
 {
     return (Vector2){
-        game->gridOrigin.x + col * GRID_CELL_SIZE + GRID_CELL_SIZE / 2.0f,
-        game->gridOrigin.y + row * GRID_CELL_SIZE + GRID_CELL_SIZE / 2.0f,
+        game.gridOrigin.x + col * GRID_CELL_SIZE + GRID_CELL_SIZE / 2.0f,
+        game.gridOrigin.y + row * GRID_CELL_SIZE + GRID_CELL_SIZE / 2.0f,
     };
 }
 
-bool GridWorldToCell(const GameState* game, Vector2 world, int* outCol, int* outRow)
+bool GridWorldToCell(Vector2 world, int* outCol, int* outRow)
 {
-    float dx = world.x - game->gridOrigin.x;
-    float dy = world.y - game->gridOrigin.y;
+    float dx = world.x - game.gridOrigin.x;
+    float dy = world.y - game.gridOrigin.y;
     if (dx < 0 || dy < 0) return false;
 
     int col = (int)(dx / GRID_CELL_SIZE);
@@ -23,10 +24,10 @@ bool GridWorldToCell(const GameState* game, Vector2 world, int* outCol, int* out
     return true;
 }
 
-void DrawGameGrid(GameState* game)
+void DrawGameGrid(void)
 {
-    const float ox = game->gridOrigin.x;
-    const float oy = game->gridOrigin.y;
+    const float ox = game.gridOrigin.x;
+    const float oy = game.gridOrigin.y;
     const float w  = GRID_SIZE_X * GRID_CELL_SIZE;
     const float h  = GRID_SIZE_Y * GRID_CELL_SIZE;
 
@@ -41,16 +42,16 @@ void DrawGameGrid(GameState* game)
         DrawLine(ox, y, ox + w, y, BLACK);
     }
 
-    Vector2 mouse = GetScreenToWorld2D(GetMousePosition(), game->camera);
+    Vector2 mouse = GetScreenToWorld2D(GetMousePosition(), game.camera);
     int     col, row;
-    if (GridWorldToCell(game, mouse, &col, &row))
+    if (GridWorldToCell(mouse, &col, &row))
     {
-        game->highlightedCell = GridCellCenter(game, col, row);
-        game->hasHighlight    = true;
-        DrawCircle((int)game->highlightedCell.x, (int)game->highlightedCell.y, 10, BLACK);
+        game.highlightedCell = GridCellCenter(col, row);
+        game.hasHighlight    = true;
+        DrawCircle((int)game.highlightedCell.x, (int)game.highlightedCell.y, 10, BLACK);
     }
     else
     {
-        game->hasHighlight = false;
+        game.hasHighlight = false;
     }
 }

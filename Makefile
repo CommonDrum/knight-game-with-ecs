@@ -15,7 +15,7 @@ OBJS_DEBUG   := $(SRCS:src/%.c=$(BUILD)/debug/%.o)
 OBJS_RELEASE := $(SRCS:src/%.c=$(BUILD)/release/%.o)
 DEPS         := $(OBJS_DEBUG:.o=.d) $(OBJS_RELEASE:.o=.d)
 
-.PHONY: all debug release run format cdb clean help
+.PHONY: all debug release run cdb clean help
 .DEFAULT_GOAL := debug
 
 debug:   $(BUILD)/debug/$(TARGET)
@@ -39,9 +39,6 @@ $(BUILD)/release/%.o: src/%.c
 run: debug
 	./$(BUILD)/debug/$(TARGET)
 
-format:
-	clang-format -i src/*.c src/*.h
-
 cdb:
 	bear -- $(MAKE) -B debug
 
@@ -53,8 +50,7 @@ help:
 	@echo "  debug (default)  build with sanitizers + debug symbols"
 	@echo "  release          build with -O2 -DNDEBUG"
 	@echo "  run              build debug and run"
-	@echo "  format           clang-format -i src/*.{c,h}"
-	@echo "  cdb              regenerate compile_commands.json (needs bear)"
-	@echo "  clean            remove build/ and compile_commands.json"
+	@echo "  cdb              regenerate compile_commands.json for clangd (needs bear)"
+	@echo "  clean            remove build/"
 
 -include $(DEPS)

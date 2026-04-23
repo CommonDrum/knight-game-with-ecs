@@ -3,40 +3,34 @@
 #include "raygui.h"
 
 #include "game.h"
-#include "screen_gameplay.h"
+#include "input.h"
+#include "ai.h"
+#include "grid.h"
+#include "render.h"
 
 int main(void)
 {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "mech-blade");
     SetTargetFPS(60);
 
-    GameState game;
-    InitGame(&game);
-    InitGameplayScreen(&game);
+    InitGame();
 
     while (!WindowShouldClose())
     {
-        switch (game.currentScreen)
-        {
-            case SCREEN_GAMEPLAY: UpdateGameplayScreen(&game); break;
-        }
+        HandleInput();
+        UpdateAI();
 
         BeginDrawing();
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
         BeginMode2D(game.camera);
 
-        switch (game.currentScreen)
-        {
-            case SCREEN_GAMEPLAY: DrawGameplayScreen(&game); break;
-        }
+        DrawGameGrid();
+        DrawUnits();
 
         EndMode2D();
         EndDrawing();
     }
 
-    UnloadGameplayScreen(&game);
-    ShutdownGame(&game);
     CloseWindow();
-
     return 0;
 }

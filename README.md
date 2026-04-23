@@ -5,38 +5,34 @@ Tactical grid game in C / raylib.
 ## Build
 
 ```
-make            # debug build (default): -g3 -O0 -fsanitize=address,undefined
-make release    # -O2 -DNDEBUG
-make run        # build debug and run
-make format     # clang-format -i src/*.{c,h}   (needs clang-format)
-make cdb        # regenerate compile_commands.json for clangd  (needs bear)
+make          # debug build (default): -g3 -O0 with ASan/UBSan
+make release  # -O2 -DNDEBUG
+make run      # build debug and run
 make clean
 ```
 
-Debug binary lands in `build/debug/mech-blade`, release in `build/release/mech-blade`.
+Needs `raylib` installed (`pacman -S raylib`).
 
-Requires `raylib` installed system-wide (`pacman -S raylib`). `bear` and `clang-format` are
-optional and only needed for the `cdb` and `format` targets.
+`make cdb` regenerates `compile_commands.json` for clangd (needs `bear`, optional).
 
 ## Controls
 
-| Key | Action |
-|---|---|
-| `1` | Select archer |
-| `2` | Select sword |
-| Left-click on grid | Place selected unit on highlighted cell |
+- `1` — select archer
+- `2` — select sword
+- Left-click on grid — place selected unit
 
 ## Layout
 
 ```
-src/main.c                 — platform shell / game loop
-src/game.{h,c}             — GameState struct + Init/Shutdown
-src/screen_gameplay.{h,c}  — the sole screen (update + draw)
-src/grid.{h,c}             — grid geometry helpers + drawing
-src/input.{h,c}            — HandleInput(GameState*)
-src/ai.{h,c}               — UpdateAI(GameState*)
-src/unit.{h,c}             — Unit type + attributes
-lib/raygui.h               — vendored single-header GUI library
+src/main.c     — game loop
+src/game.{h,c} — GameState struct + global `game` + InitGame()
+src/input.c    — HandleInput()
+src/ai.c       — UpdateAI()
+src/grid.c     — grid drawing + cell math
+src/render.c   — unit/icon drawing
+src/unit.c    — Unit type + attributes
+lib/raygui.h   — vendored single-header GUI library
 ```
 
-All state lives in one `GameState` struct passed by pointer — no globals.
+All shared state lives in the single global `game` (declared in `game.h`).
+Any module can read or write it directly.
