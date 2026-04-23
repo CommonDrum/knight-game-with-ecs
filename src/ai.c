@@ -1,33 +1,34 @@
 #include <stddef.h>
 #include <raylib.h>
 #include <raymath.h>
-#include "game.h"
-#include "unit.h"
 #include "ai.h"
 
-void ai()
+void UpdateAI(GameState* game)
 {
-    for (int a = 0; a < MAX_UNIT; a++)
+    for (int a = 0; a < game->allyCount; a++)
     {
-        Unit *ally = &allayUnits[a];
-        Unit *closest_enemy = NULL;
-        float distance = -1;
-        for (int e = 0; e < MAX_UNIT; e++)
-        {
-            Unit *enemy = &enemyUnits[e];
-            if (ally->type == NONE || enemy->type == NONE) continue;
+        Unit* ally = &game->allyUnits[a];
+        if (ally->type == UNIT_NONE) continue;
 
-            float ds = Vector2DistanceSqr(ally->postion, enemy->postion); //rename
-            if (distance < 0 || ds < distance)
+        Unit* closestEnemy = NULL;
+        float closestDist  = -1;
+
+        for (int e = 0; e < game->enemyCount; e++)
+        {
+            Unit* enemy = &game->enemyUnits[e];
+            if (enemy->type == UNIT_NONE) continue;
+
+            float dist = Vector2DistanceSqr(ally->position, enemy->position);
+            if (closestDist < 0 || dist < closestDist)
             {
-                closest_enemy = enemy;
-                distance = ds;
+                closestEnemy = enemy;
+                closestDist  = dist;
             }
         }
-        if (closest_enemy)
+
+        if (closestEnemy)
         {
-            ally->postion = Vector2MoveTowards(ally->postion, closest_enemy->postion, 1.f);
-            closest_enemy->postion = Vector2MoveTowards(closest_enemy->postion, ally->postion, 1.f);
+            ally->position = Vector2MoveTowards(ally->position, closestEnemy->position, 1.0f);
         }
     }
 }

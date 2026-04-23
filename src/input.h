@@ -1,3 +1,5 @@
 #pragma once
 
-void Input(void);
+#include "game.h"
+
+void HandleInput(GameState* game);

@@ -1,18 +1,28 @@
 #include "game.h"
 
-Vector2 highlightedField = {0,0};
+void InitGame(GameState* game)
+{
+    *game = (GameState){0};
 
-bool state = false;
+    game->currentScreen    = SCREEN_GAMEPLAY;
+    game->selectedUnitType = UNIT_ARCHER;
 
-const int screenWidth = 1200;
-const int screenHeight = 800;
+    game->camera.target   = (Vector2){600, 300};
+    game->camera.offset   = (Vector2){SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f};
+    game->camera.rotation = 0.0f;
+    game->camera.zoom     = 1.0f;
 
-int unit_counter = 0;
+    Vector2 gridScreen = {
+        SCREEN_WIDTH / 2.0f - (GRID_SIZE_X * GRID_CELL_SIZE) / 2.0f,
+        SCREEN_HEIGHT - 250,
+    };
+    game->gridOrigin = GetScreenToWorld2D(gridScreen, game->camera);
 
-UnitType chosen = ARCHER;
+    game->enemyUnits[0] = (Unit){.position = (Vector2){500, 100}, .type = UNIT_ARCHER};
+    game->enemyCount    = 1;
+}
 
-Unit allayUnits[MAX_UNIT];
-Unit enemyUnits[MAX_UNIT];
-
-
-Camera2D camera;
+void ShutdownGame(GameState* game)
+{
+    (void)game;
+}

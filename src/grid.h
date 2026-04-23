@@ -1,7 +1,9 @@
 #pragma once
 
+#include <raylib.h>
+#include <stdbool.h>
 #include "game.h"
 
-void insert_units(UnitType**);
-
-extern UnitType basic_setup[GRID_SIZE_Y][GRID_SIZE_X];
+Vector2 GridCellCenter(const GameState* game, int col, int row);
+bool    GridWorldToCell(const GameState* game, Vector2 world, int* outCol, int* outRow);
+void    DrawGameGrid(GameState* game);

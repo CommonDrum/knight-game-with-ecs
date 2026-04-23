@@ -1,3 +1,5 @@
 #pragma once
 
-void ai(void);
+#include "game.h"
+
+void UpdateAI(GameState* game);

@@ -1,18 +1,12 @@
 #include "unit.h"
 
-UnitAttributes GetAttributes(UnitType type)
+UnitAttributes GetUnitAttributes(UnitType type)
 {
     switch (type)
     {
-    case SWORD:
-            return (UnitAttributes){10};
-        break;
-
-    case ARCHER:
-            return (UnitAttributes){10};
-        break;
-    
-    default:
-        break;
+        case UNIT_SWORD:  return (UnitAttributes){.health = 10};
+        case UNIT_ARCHER: return (UnitAttributes){.health = 10};
+        case UNIT_NONE:
+        default:          return (UnitAttributes){.health = 0};
     }
 }

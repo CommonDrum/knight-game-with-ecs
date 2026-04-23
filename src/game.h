@@ -1,34 +1,38 @@
 #pragma once
 
 #include <raylib.h>
+#include <stdbool.h>
 #include "unit.h"
 
-#define ICON_SIZE 50
-#define GRID_SIZE_X 10
-#define GRID_SIZE_Y 6
-#define GRID_CELL_SIZE 32
-#define MAX_UNIT 32
-#define UNIT_SIZE  16
+#define SCREEN_WIDTH    1200
+#define SCREEN_HEIGHT   800
+#define ICON_SIZE       50
+#define UNIT_SIZE       16
+#define MAX_UNITS       32
+#define GRID_SIZE_X     10
+#define GRID_SIZE_Y     6
+#define GRID_CELL_SIZE  32
 
 typedef enum
 {
-    START,
-    STOP,
-} State;
+    SCREEN_GAMEPLAY,
+} GameScreen;
 
-extern Vector2 highlightedField;
+typedef struct
+{
+    Camera2D   camera;
+    GameScreen currentScreen;
 
-extern bool state;
+    Vector2    gridOrigin;       // world-space top-left of the grid
+    Vector2    highlightedCell;  // world-space center of the cell under the mouse
+    bool       hasHighlight;     // true while the mouse is over a valid cell
 
-extern const int screenWidth;
-extern const int screenHeight;
+    UnitType   selectedUnitType;
+    int        allyCount;
+    Unit       allyUnits[MAX_UNITS];
+    int        enemyCount;
+    Unit       enemyUnits[MAX_UNITS];
+} GameState;
 
-extern int unit_counter;
-
-extern UnitType chosen;
-
-extern Unit allayUnits[MAX_UNIT];
-extern Unit enemyUnits[MAX_UNIT];
-
-
-extern Camera2D camera;
+void InitGame(GameState* game);
+void ShutdownGame(GameState* game);

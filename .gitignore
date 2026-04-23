@@ -1,4 +1,8 @@
 *.o
+*.d
 *.gch
 a.out
 build/
+compile_commands.json
+mech-blade
+app
