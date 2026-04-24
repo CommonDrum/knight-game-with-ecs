@@ -2,7 +2,9 @@
 
 #include <raylib.h>
 #include "unit.h"
+#include "stdint.h"
 
+#define MAX_ENTITIES 10000
 #define ICON_SIZE 50
 #define GRID_SIZE_X 10
 #define GRID_SIZE_Y 6
