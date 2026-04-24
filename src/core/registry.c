@@ -7,4 +7,5 @@ void systems_init(void)
     register_update(health_system);
     register_update(ai_system);
     register_draw(render_system);
+    register_draw(healthbar_system);
 }
