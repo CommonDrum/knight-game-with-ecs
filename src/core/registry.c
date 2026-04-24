@@ -1,7 +1,5 @@
 #include "core/registry.h"
-#include "systems/health.h"
-#include "systems/ai.h"
-#include "systems/render.h"
+#include "systems/systems.h"
 #include "core/ecs.h"
 
 void systems_init(void)

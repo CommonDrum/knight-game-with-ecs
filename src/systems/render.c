@@ -1,5 +1,5 @@
 #include <raylib.h>
-#include "systems/render.h"
+#include "systems/systems.h"
 #include "core/ecs.h"
 #include "core/masks.h"
 #include "core/game.h"
@@ -13,13 +13,16 @@ void render_system(int e)
     Vector2 pos = position_c[e];
     bool enemy = (entities[e] & MASK_ENEMY) != 0;
 
-    switch (unit_c[e]) {
-    case ARCHER: {
+    switch (unit_c[e])
+    {
+    case ARCHER:
+    {
         Color c = enemy ? PURPLE : GREEN;
         DrawCircle(pos.x, pos.y, enemy ? 15 : ICON_SIZE / 4, c);
         break;
     }
-    case SWORD: {
+    case SWORD:
+    {
         Color c = enemy ? PURPLE : RED;
         DrawRectangle(pos.x - UNIT_SIZE / 2, pos.y - UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, c);
         break;
