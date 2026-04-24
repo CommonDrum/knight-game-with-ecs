@@ -4,6 +4,8 @@
 
 typedef int Health;
 
-uint64_t health_m = 0 << 1;
+extern uint64_t health_m;
 
-Health health_c[MAX_ENTITIES];
+extern Health health_c[MAX_ENTITIES];
+
+void health_system(int e);

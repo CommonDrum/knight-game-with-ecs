@@ -1,17 +1,24 @@
 #include "raylib.h"
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wunused-parameter"
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
+#pragma GCC diagnostic pop
 #include "game.h"
 #include "render.h"
 #include "ui.h"
 #include "stdio.h"
 #include "ai.h"
 #include "input.h"
+#include "health.h"
+#include "ecs.h"
 
 int main(void)
 {
+    create_entity();
     Unit enemy = {(Vector2){500,100}, ARCHER};
     enemyUnits[0] = enemy;
+    register_update(health_system);
 
     camera = (Camera2D){0};
     camera.target = (Vector2){600, 300};
@@ -24,12 +31,16 @@ int main(void)
 
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
+
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
+        run_update_systems();
+
         Input();
         if (true)
         {
+
             ai();
         }
 

@@ -1,8 +1,11 @@
 #include "health.h"
-#include "ecs.h"
+#include "stdio.h"
 
-health_system(int e)
+uint64_t health_m = 0 << 1;
+Health health_c[MAX_ENTITIES];
+
+void health_system(int e)
 {
+    (void)e;
+    printf("System");
 }
-
-register_update(&health_system);

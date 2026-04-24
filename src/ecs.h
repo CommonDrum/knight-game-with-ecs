@@ -1,5 +1,6 @@
 #pragma once
 #include "stdint.h"
+#include "stdio.h"
 
 #define MAX_ENT 10000
 #define MAX_COM 64
@@ -7,18 +8,18 @@
 
 typedef uint64_t Entity;
 typedef uint64_t Mask;
-typedef void System(Entity e);
+typedef void System(int e);
 
-System *draw_systems[MAX_SYS];
-System *update_systems[MAX_SYS];
+extern System *draw_systems[MAX_SYS];
+extern System *update_systems[MAX_SYS];
 
-Entity entities[MAX_ENT];
+extern Entity entities[MAX_ENT];
 Entity create_entity();
 void destroy_entity();
 
-int entity_counter;
-int registered_draw;
-int registered_update;
+extern int entity_counter;
+extern int registered_draw;
+extern int registered_update;
 
 void add_component(Mask);
 void remove_component(Mask);
