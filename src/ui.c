@@ -4,15 +4,6 @@
 
 void DrawChosen()
 {
-    if (chosen == SWORD)
-    {
-        DrawRectangle(ICON_SIZE, ICON_SIZE, ICON_SIZE / 2, ICON_SIZE / 2, RED);
-    }
-    if (chosen == ARCHER)
-    {
-        DrawCircle(ICON_SIZE, ICON_SIZE, ICON_SIZE / 4, GREEN);
-    }
-
     for (int i = 0; i < MAX_UNIT; i++)
     {
         switch (allayUnits[i].type)

@@ -23,7 +23,7 @@ int registered_update;
 void add_component(Mask);
 void remove_component(Mask);
 
-void register_update(System);
-void register_draw(System);
+void register_update(System*);
+void register_draw(System*);
 void run_update_systems();
 void run_draw_systems();
