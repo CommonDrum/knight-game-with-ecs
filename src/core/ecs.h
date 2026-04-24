@@ -1,6 +1,7 @@
 #pragma once
-#include "stdint.h"
-#include "stdio.h"
+#include <stdint.h>
+#include <stdio.h>
+#include "core/masks.h"
 
 #define MAX_ENT 10000
 #define MAX_COM 64
@@ -14,17 +15,20 @@ extern System *draw_systems[MAX_SYS];
 extern System *update_systems[MAX_SYS];
 
 extern Entity entities[MAX_ENT];
-Entity create_entity();
-void destroy_entity();
 
 extern int entity_counter;
 extern int registered_draw;
 extern int registered_update;
 
-void add_component(Mask);
-void remove_component(Mask);
+Entity create_entity(void);
+void destroy_entity(Entity e);
 
-void register_update(System*);
-void register_draw(System*);
-void run_update_systems();
-void run_draw_systems();
+void add_component(Entity e, Mask m);
+void remove_component(Entity e, Mask m);
+
+void register_update(System *s);
+void register_draw(System *s);
+void run_update_systems(void);
+void run_draw_systems(void);
+
+#define MASK_CHECK(e, mask) do { if ((entities[(e)] & (mask)) != (mask)) return; } while (0)

@@ -1,33 +1,28 @@
-#include <stddef.h>
 #include <raylib.h>
 #include <raymath.h>
-#include "game.h"
-#include "unit.h"
-#include "ai.h"
+#include "systems/ai.h"
+#include "core/ecs.h"
+#include "core/masks.h"
+#include "components/position.h"
 
-void ai()
+#define ENEMY_REQ (MASK_POSITION | MASK_ENEMY)
+
+void ai_system(int e)
 {
-    for (int a = 0; a < MAX_UNIT; a++)
-    {
-        Unit *ally = &allayUnits[a];
-        Unit *closest_enemy = NULL;
-        float distance = -1;
-        for (int e = 0; e < MAX_UNIT; e++)
-        {
-            Unit *enemy = &enemyUnits[e];
-            if (ally->type == NONE || enemy->type == NONE) continue;
+    MASK_CHECK(e, MASK_POSITION | MASK_ALLY);
 
-            float ds = Vector2DistanceSqr(ally->postion, enemy->postion); //rename
-            if (distance < 0 || ds < distance)
-            {
-                closest_enemy = enemy;
-                distance = ds;
-            }
-        }
-        if (closest_enemy)
-        {
-            ally->postion = Vector2MoveTowards(ally->postion, closest_enemy->postion, 1.f);
-            closest_enemy->postion = Vector2MoveTowards(closest_enemy->postion, ally->postion, 1.f);
+    int closest = -1;
+    float best = -1.0f;
+    for (int t = 0; t < entity_counter; t++) {
+        if ((entities[t] & ENEMY_REQ) != ENEMY_REQ) continue;
+        float d = Vector2DistanceSqr(position_c[e], position_c[t]);
+        if (closest < 0 || d < best) {
+            closest = t;
+            best = d;
         }
     }
+    if (closest < 0) return;
+
+    position_c[e] = Vector2MoveTowards(position_c[e], position_c[closest], 1.0f);
+    position_c[closest] = Vector2MoveTowards(position_c[closest], position_c[e], 1.0f);
 }

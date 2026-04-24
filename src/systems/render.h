@@ -1,4 +1,3 @@
 #pragma once
-#include "game.h"
 
-void draw_enemies();
+void render_system(int e);

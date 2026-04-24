@@ -1,11 +1,6 @@
 #pragma once
-#include "stdint.h"
-#include "game.h"
+#include "core/ecs.h"
 
 typedef int Health;
 
-extern uint64_t health_m;
-
-extern Health health_c[MAX_ENTITIES];
-
-void health_system(int e);
+extern Health health_c[MAX_ENT];

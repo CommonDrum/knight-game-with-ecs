@@ -1,4 +1,4 @@
-#include "ecs.h"
+#include "core/ecs.h"
 
 System *draw_systems[MAX_SYS];
 System *update_systems[MAX_SYS];
@@ -9,38 +9,64 @@ int entity_counter = 0;
 int registered_draw = 0;
 int registered_update = 0;
 
-Entity create_entity(){
-    return entity_counter++;
+Entity create_entity(void)
+{
+    if (entity_counter >= MAX_ENT) {
+        printf("Exceeded entity limit\n");
+        return 0;
+    }
+    Entity e = entity_counter++;
+    entities[e] = 0;
+    return e;
 }
 
-void register_update(System *system)
+void destroy_entity(Entity e)
 {
-    if (registered_update >= MAX_SYS)
-        {
-            printf("Exceeded system limit");
-            return;
-        }
-    update_systems[registered_update++] = system; 
+    entities[e] = 0;
 }
 
-void run_draw_systems()
+void add_component(Entity e, Mask m)
 {
-    for (int e = 0; e < entity_counter; e++)
-    {
-        for (int s = 0; s < registered_draw; s++)
-        {
-            draw_systems[s](e);
+    entities[e] |= m;
+}
+
+void remove_component(Entity e, Mask m)
+{
+    entities[e] &= ~m;
+}
+
+void register_update(System *s)
+{
+    if (registered_update >= MAX_SYS) {
+        printf("Exceeded system limit\n");
+        return;
+    }
+    update_systems[registered_update++] = s;
+}
+
+void register_draw(System *s)
+{
+    if (registered_draw >= MAX_SYS) {
+        printf("Exceeded system limit\n");
+        return;
+    }
+    draw_systems[registered_draw++] = s;
+}
+
+void run_update_systems(void)
+{
+    for (int e = 0; e < entity_counter; e++) {
+        for (int s = 0; s < registered_update; s++) {
+            update_systems[s](e);
         }
     }
 }
 
-void run_update_systems()
+void run_draw_systems(void)
 {
-    for (int e = 0; e < entity_counter; e++)
-    {
-        for (int s = 0; s < registered_update; s++)
-        {
-            update_systems[s](e);
+    for (int e = 0; e < entity_counter; e++) {
+        for (int s = 0; s < registered_draw; s++) {
+            draw_systems[s](e);
         }
     }
 }

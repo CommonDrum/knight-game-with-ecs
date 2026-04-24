@@ -4,7 +4,7 @@ LDFLAGS := -lraylib -lm
 TARGET  := app
 BUILD   := build
 
-SRCS := $(wildcard *.c) $(wildcard src/*.c)
+SRCS := main.c $(shell find src -name '*.c')
 OBJS := $(SRCS:%.c=$(BUILD)/%.o)
 DEPS := $(OBJS:.o=.d)
 

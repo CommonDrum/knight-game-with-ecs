@@ -1,5 +1,6 @@
 #pragma once
 #include <raylib.h>
+#include "core/ecs.h"
 
 typedef enum
 {
@@ -9,12 +10,12 @@ typedef enum
 } UnitType;
 
 typedef struct {
-    Vector2 postion;
-    UnitType type;
-} Unit;
-
-typedef struct {
     int health;
-}UnitAttributes;
- 
-UnitAttributes GetAttributes(UnitType);
+} UnitAttributes;
+
+extern UnitType unit_c[MAX_ENT];
+
+UnitAttributes GetAttributes(UnitType type);
+
+Entity spawn_ally(Vector2 pos, UnitType type);
+Entity spawn_enemy(Vector2 pos, UnitType type);

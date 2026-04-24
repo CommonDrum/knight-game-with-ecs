@@ -1,3 +1,3 @@
 #pragma once
 
-void ai(void);
+void ai_system(int e);

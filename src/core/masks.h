@@ -1,0 +1,8 @@
+#pragma once
+#include <stdint.h>
+
+#define MASK_POSITION (1ULL << 0)
+#define MASK_UNIT     (1ULL << 1)
+#define MASK_HEALTH   (1ULL << 2)
+#define MASK_ALLY     (1ULL << 3)
+#define MASK_ENEMY    (1ULL << 4)
