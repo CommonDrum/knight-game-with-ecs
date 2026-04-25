@@ -9,3 +9,4 @@
 #define MASK_DAMAGE   (1ULL << 5)
 #define MASK_RANGE    (1ULL << 6)
 #define MASK_SPEED    (1ULL << 7)
+#define MASK_COLLISION (1ULL << 8)
