@@ -1,17 +1,27 @@
 #include <raylib.h>
 #include "core/game.h"
+#include "core/masks.h"
 #include "ui/input.h"
-#include "components/unit.h"
+#include "components/components.h"
+#include "prefabs/prefabs.h"
 
 void Input(void)
 {
-    if (IsKeyPressed(KEY_TWO))   chosen = SWORD;
-    if (IsKeyPressed(KEY_ONE))   chosen = ARCHER;
-    if (IsKeyPressed(KEY_SPACE)) state = !state;
+    if (IsKeyPressed(KEY_TWO))
+        chosen = SWORD;
+    if (IsKeyPressed(KEY_ONE))
+        chosen = ARCHER;
+    if (IsKeyPressed(KEY_SPACE))
+        state = !state;
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         highlightedField.x != 0 && highlightedField.y != 0)
     {
-        spawn_ally(highlightedField, chosen);
+        switch (chosen)
+        {
+        case SWORD:  spawn_knight(highlightedField, MASK_ALLY); break;
+        case ARCHER: spawn_archer(highlightedField, MASK_ALLY); break;
+        default: break;
+        }
     }
 }

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <raylib.h>
-#include "components/unit.h"
+#include "components/components.h"
 
 #define ICON_SIZE 50
 #define GRID_SIZE_X 10

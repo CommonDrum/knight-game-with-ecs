@@ -1,5 +1,5 @@
 #include "systems/systems.h"
-#include "components/health.h"
+#include "components/components.h"
 #include "core/ecs.h"
 #include "core/masks.h"
 

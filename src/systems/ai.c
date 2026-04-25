@@ -1,13 +1,12 @@
 #include <raylib.h>
-#include <raymath.h>
-#include "systems.h"
+#include "systems/systems.h"
 #include "core/ecs.h"
 #include "core/masks.h"
-#include "components/position.h"
+#include "components/components.h"
 
 void ai_system(int e)
 {
-    MASK_CHECK(e, MASK_POSITION);
+    MASK_CHECK(e, MASK_POSITION | MASK_SPEED | MASK_RANGE);
 
     Mask team = entities[e] & (MASK_ALLY | MASK_ENEMY);
     if (team == 0)
@@ -31,5 +30,9 @@ void ai_system(int e)
     if (closest < 0)
         return;
 
-    position_c[e] = Vector2MoveTowards(position_c[e], position_c[closest], 1.0f);
+    float r = range_c[e];
+    if (best > r * r)
+    {
+        position_c[e] = Vector2MoveTowards(position_c[e], position_c[closest], speed_c[e]);
+    }
 }

@@ -1,6 +1,5 @@
 #include "systems/systems.h"
-#include "components/health.h"
-#include "components/position.h"
+#include "components/components.h"
 #include "core/game.h"
 
 #define MAX_HEALTH 100 // move this to health.h

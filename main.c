@@ -6,8 +6,10 @@
 #pragma GCC diagnostic pop
 #include "core/game.h"
 #include "core/ecs.h"
-#include "components/unit.h"
+#include "core/masks.h"
+#include "components/components.h"
 #include "core/registry.h"
+#include "prefabs/prefabs.h"
 #include "ui/grid.h"
 #include "ui/input.h"
 
@@ -26,7 +28,7 @@ int main(void)
     Vector2 gridPos = {screenWidth / 2 - (GRID_SIZE_X * GRID_CELL_SIZE) / 2, screenHeight - 250};
     gridPos = GetScreenToWorld2D(gridPos, camera);
 
-    spawn_enemy((Vector2){500, 100}, ARCHER);
+    spawn_archer((Vector2){500, 100}, MASK_ENEMY);
 
     SetTargetFPS(60);
     while (!WindowShouldClose())

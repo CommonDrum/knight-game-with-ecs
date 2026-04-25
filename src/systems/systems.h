@@ -1,7 +1,11 @@
 #pragma once
 #include <raylib.h>
+#include "core/masks.h"
+#include "core/game.h"
+#include <raymath.h>
 
 void render_system(int e);
 void healthbar_system(int e);
 void health_system(int e);
 void ai_system(int e);
+void fight_system(int e);

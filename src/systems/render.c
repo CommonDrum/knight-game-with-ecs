@@ -3,8 +3,7 @@
 #include "core/ecs.h"
 #include "core/masks.h"
 #include "core/game.h"
-#include "components/position.h"
-#include "components/unit.h"
+#include "components/components.h"
 
 void render_system(int e)
 {

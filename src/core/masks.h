@@ -6,3 +6,6 @@
 #define MASK_HEALTH   (1ULL << 2)
 #define MASK_ALLY     (1ULL << 3)
 #define MASK_ENEMY    (1ULL << 4)
+#define MASK_DAMAGE   (1ULL << 5)
+#define MASK_RANGE    (1ULL << 6)
+#define MASK_SPEED    (1ULL << 7)
