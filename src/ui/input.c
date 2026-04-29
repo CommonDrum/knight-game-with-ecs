@@ -17,10 +17,13 @@ void Input(void)
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         highlightedField.x != 0 && highlightedField.y != 0)
     {
+        Mask mask = MASK_ALLY;
+        if (highlightedField.y < 400) mask = MASK_ENEMY;
+
         switch (chosen)
         {
-        case SWORD:  spawn_knight(highlightedField, MASK_ALLY); break;
-        case ARCHER: spawn_archer(highlightedField, MASK_ALLY); break;
+        case SWORD:  spawn_knight(highlightedField, mask); break;
+        case ARCHER: spawn_archer(highlightedField, mask); break;
         default: break;
         }
     }

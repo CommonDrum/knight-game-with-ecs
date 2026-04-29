@@ -26,9 +26,9 @@ int main(void)
     camera.zoom = 1.0f;
 
     Vector2 gridPos = {screenWidth / 2 - (GRID_SIZE_X * GRID_CELL_SIZE) / 2, screenHeight - 250};
+    Vector2 gridPosE = {screenWidth / 2 - (GRID_SIZE_X * GRID_CELL_SIZE) / 2, screenHeight - 750};
     gridPos = GetScreenToWorld2D(gridPos, camera);
-
-    spawn_archer((Vector2){500, 100}, MASK_ENEMY);
+    gridPosE = GetScreenToWorld2D(gridPosE, camera);
 
     SetTargetFPS(60);
     while (!WindowShouldClose())
@@ -41,6 +41,7 @@ int main(void)
         BeginMode2D(camera);
 
         DrawGameGrid(gridPos.x, gridPos.y);
+        DrawGameGrid(gridPosE.x, gridPosE.y);
         run_draw_systems();
 
         EndMode2D();
