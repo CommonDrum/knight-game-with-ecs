@@ -23,6 +23,9 @@ typedef enum
 {
   SWORD,
   ARCHER,
+  HORSE,
+  CROSSBOW,
+  PIKE,
   NONE,
 } UnitType;
 
