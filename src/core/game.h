@@ -11,13 +11,13 @@
 
 typedef enum
 {
-    START,
-    STOP,
-} State;
+    PLAY,
+    PAUSE,
+} MainState;
 
 extern Vector2 highlightedField;
 
-extern bool state;
+extern MainState state;
 
 extern const int screenWidth;
 extern const int screenHeight;

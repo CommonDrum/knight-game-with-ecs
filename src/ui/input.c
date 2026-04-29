@@ -12,7 +12,19 @@ void Input(void)
     if (IsKeyPressed(KEY_ONE))
         chosen = ARCHER;
     if (IsKeyPressed(KEY_SPACE))
-        state = !state;
+    {
+        switch (state)
+        {
+        case PAUSE:
+            state = PLAY;
+            break;
+        case PLAY:
+            state = PAUSE;
+            break;
+        default:
+            break;
+        }
+    }
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         highlightedField.x != 0 && highlightedField.y != 0)

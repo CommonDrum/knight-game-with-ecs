@@ -2,10 +2,10 @@
 
 Vector2 highlightedField = {0, 0};
 
-bool state = false;
+MainState state = PAUSE;
 
-const int screenWidth = 1200;
-const int screenHeight = 800;
+const int screenWidth = 1920;
+const int screenHeight = 1080;
 
 UnitType chosen = ARCHER;
 

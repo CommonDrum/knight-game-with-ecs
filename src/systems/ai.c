@@ -6,6 +6,7 @@
 
 void ai_system(int e)
 {
+    if (state == PAUSE) return;
     MASK_CHECK(e, MASK_POSITION | MASK_SPEED | MASK_RANGE);
 
     Mask team = entities[e] & (MASK_ALLY | MASK_ENEMY);

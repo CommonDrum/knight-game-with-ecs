@@ -2,6 +2,7 @@
 
 void fight_system(int e)
 {
+  if (state == PAUSE) return;
   MASK_CHECK(e, MASK_POSITION | MASK_DAMAGE | MASK_RANGE);
 
   Mask team = entities[e] & (MASK_ALLY | MASK_ENEMY);
