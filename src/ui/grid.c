@@ -2,15 +2,6 @@
 #include "core/game.h"
 #include "ui/grid.h"
 
-UnitType basic_setup[GRID_SIZE_Y][GRID_SIZE_X] = {
-    {NONE, NONE, NONE, NONE, NONE,   NONE,  NONE, NONE, NONE, NONE},
-    {NONE, NONE, NONE, NONE, NONE,   NONE,  NONE, NONE, NONE, NONE},
-    {NONE, NONE, NONE, NONE, NONE,   NONE,  NONE, NONE, NONE, NONE},
-    {NONE, NONE, NONE, NONE, ARCHER, SWORD, NONE, NONE, NONE, NONE},
-    {NONE, NONE, NONE, NONE, NONE,   NONE,  NONE, NONE, NONE, NONE},
-    {NONE, NONE, NONE, NONE, NONE,   NONE,  NONE, NONE, NONE, NONE},
-};
-
 bool check_overlap(Vector2 mouse, Vector2 cell)
 {
     return (

@@ -2,7 +2,7 @@
 #include "components/components.h"
 #include "core/masks.h"
 
-Entity spawn_archer(Vector2 pos, Mask team)
+Entity spawn_horseman(Vector2 pos, Mask team)
 {
     Entity e = create_entity();
     add_component(e,
