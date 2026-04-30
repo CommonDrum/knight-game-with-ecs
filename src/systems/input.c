@@ -1,11 +1,10 @@
 #include <raylib.h>
 #include "core/game.h"
 #include "core/masks.h"
-#include "ui/input.h"
 #include "components/components.h"
 #include "prefabs/prefabs.h"
 
-void Input(void)
+void input_system(void)
 {
     if (IsKeyPressed(KEY_TWO))
         chosen = SWORD;

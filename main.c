@@ -10,8 +10,6 @@
 #include "components/components.h"
 #include "core/registry.h"
 #include "prefabs/prefabs.h"
-#include "ui/grid.h"
-#include "ui/input.h"
 
 int main(void)
 {
@@ -30,18 +28,19 @@ int main(void)
     gridPos = GetScreenToWorld2D(gridPos, camera);
     gridPosE = GetScreenToWorld2D(gridPosE, camera);
 
+    spawn_grid(gridPos);
+    spawn_grid(gridPosE);
+
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
-        Input();
+        run_global_systems();
         run_update_systems();
 
         BeginDrawing();
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
         BeginMode2D(camera);
 
-        DrawGameGrid(gridPos.x, gridPos.y);
-        DrawGameGrid(gridPosE.x, gridPosE.y);
         run_draw_systems();
 
         EndMode2D();

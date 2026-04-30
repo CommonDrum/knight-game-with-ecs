@@ -16,6 +16,9 @@ extern Range range_c[MAX_ENT];
 typedef float Speed;
 extern Speed speed_c[MAX_ENT];
 
+typedef float Grid;
+extern Grid grid_c[MAX_ENT];
+
 typedef struct { float radius; } Collision;
 extern Collision collision_c[MAX_ENT];
 

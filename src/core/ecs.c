@@ -2,12 +2,14 @@
 
 System *draw_systems[MAX_SYS];
 System *update_systems[MAX_SYS];
+GlobalSystem *global_systems[MAX_SYS];
 
 Entity entities[MAX_ENT];
 
 int entity_counter = 0;
 int registered_draw = 0;
 int registered_update = 0;
+int registered_global = 0;
 
 Entity create_entity(void)
 {
@@ -33,6 +35,15 @@ void add_component(Entity e, Mask m)
 void remove_component(Entity e, Mask m)
 {
     entities[e] &= ~m;
+}
+
+void register_global_system(GlobalSystem *s)
+{
+    if (registered_global >= MAX_SYS) {
+        printf("Exceeded system limit\n");
+        return;
+    }
+    global_systems[registered_global++] = s;
 }
 
 void register_update(System *s)
@@ -68,5 +79,12 @@ void run_draw_systems(void)
         for (int s = 0; s < registered_draw; s++) {
             draw_systems[s](e);
         }
+    }
+}
+
+void run_global_systems(void)
+{
+    for (int s = 0; s < registered_global; s++) {
+        global_systems[s]();
     }
 }
