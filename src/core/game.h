@@ -6,8 +6,9 @@
 #define ICON_SIZE 50
 #define GRID_SIZE_X 10
 #define GRID_SIZE_Y 6
-#define GRID_CELL_SIZE 32
-#define UNIT_SIZE 16
+#define GRID_CELL_SIZE 64
+#define UNIT_SIZE 32
+#define UNIT_SCALE 2.0f
 
 typedef enum
 {
