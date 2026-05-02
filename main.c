@@ -12,6 +12,27 @@
 #include "prefabs/prefabs.h"
 #include "core/assets.h"
 
+bool menu_flag = true;
+
+void main_menu()
+{
+    int sw = GetScreenWidth();
+    int sh = GetScreenHeight();
+
+    float bw = fminf(sw * 0.25f, 320.0f);
+    float bh = sh * 0.08f;
+    float gap = bh * 0.4f;
+    float x = (sw - bw) / 2.0f;
+    float y = (sh - (3 * bh + 2 * gap)) / 2.0f;
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
+
+    if (GuiButton((Rectangle){ x, y + 0 * (bh + gap), bw, bh }, "New Game")) menu_flag = false;
+    GuiButton((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, "Settings");
+    GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Credits");
+}
+
+
 int main(void)
 {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
@@ -50,11 +71,18 @@ int main(void)
 
         BeginDrawing();
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
-        BeginMode2D(camera);
 
-        run_draw_systems();
+        if (menu_flag)
+        {
+            main_menu();
+        }
+        else
+        {
+            BeginMode2D(camera);
+            run_draw_systems();
+            EndMode2D();
+        }
 
-        EndMode2D();
         EndDrawing();
     }
 
