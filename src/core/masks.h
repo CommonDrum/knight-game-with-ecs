@@ -11,3 +11,4 @@
 #define MASK_SPEED    (1ULL << 7)
 #define MASK_COLLISION (1ULL << 8)
 #define MASK_GRID     (1ULL << 9)
+#define MASK_SPRITE     (1ULL << 10)

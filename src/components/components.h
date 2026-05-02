@@ -33,3 +33,7 @@ typedef enum
 } UnitType;
 
 extern UnitType unit_c[MAX_ENT];
+
+
+typedef struct {Texture2D texture;} Sprite;
+extern Sprite sprite_c[MAX_ENT];

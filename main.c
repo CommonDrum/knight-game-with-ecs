@@ -10,9 +10,11 @@
 #include "components/components.h"
 #include "core/registry.h"
 #include "prefabs/prefabs.h"
+#include "core/assets.h"
 
 int main(void)
 {
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
     systems_init();
@@ -31,9 +33,18 @@ int main(void)
     spawn_grid(gridPos);
     spawn_grid(gridPosE);
 
+    load_assets();
+
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
+        if (IsWindowResized())
+        {
+            camera.offset = (Vector2){GetScreenWidth() / 2.0f, GetScreenHeight() / 2.0f};
+            screenHeight = GetScreenHeight();
+            screenWidth = GetScreenWidth();
+            camera.zoom = GetScreenHeight() / 1080.0f;
+        }
         run_global_systems();
         run_update_systems();
 

@@ -9,9 +9,9 @@ void systems_init(void)
     register_update(fight_system);
     register_update(health_system);
 
-    register_draw(render_system);
     register_draw(healthbar_system);
     register_draw(draw_grid_system);
+    register_draw(sprite_system);
 
     register_global_system(input_system);
 }
