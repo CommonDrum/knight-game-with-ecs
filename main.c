@@ -8,7 +8,7 @@
 #include "core/ecs.h"
 #include "core/masks.h"
 #include "components/components.h"
-#include "core/registry.h"
+#include "systems/registry.h"
 #include "prefabs/prefabs.h"
 #include "core/assets.h"
 

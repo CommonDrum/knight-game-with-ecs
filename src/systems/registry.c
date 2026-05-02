@@ -1,4 +1,4 @@
-#include "core/registry.h"
+#include "systems/registry.h"
 #include "systems/systems.h"
 #include "core/ecs.h"
 
