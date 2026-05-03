@@ -4,7 +4,7 @@
 
 void projectile_system(int e)
 {
-  if (state == PAUSE) return;
+  if (state_manager.pause == PAUSE) return;
   MASK_CHECK(e, MASK_POSITION | MASK_PROJECTILE);
 
   float dt = GetFrameTime();

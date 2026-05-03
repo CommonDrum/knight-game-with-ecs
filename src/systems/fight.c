@@ -22,7 +22,7 @@ static Entity spawn_arrow(Vector2 origin, Entity target, int damage, Mask team)
 
 void fight_system(int e)
 {
-  if (state == PAUSE) return;
+  if (state_manager.pause == PAUSE) return;
   MASK_CHECK(e, MASK_POSITION | MASK_DAMAGE | MASK_RANGE | MASK_COOLDOWN);
 
   cooldown_c[e].remaining -= GetFrameTime();
