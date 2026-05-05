@@ -7,7 +7,7 @@
 void collision_system(int e)
 {
 
-    if (state == PAUSE) return;
+    if (state_manager.pause == PAUSE) return;
     MASK_CHECK(e, MASK_POSITION | MASK_COLLISION);
 
     Mask req = MASK_POSITION | MASK_COLLISION;

@@ -15,14 +15,17 @@ Entity spawn_archer(Vector2 pos, Mask team)
         MASK_SPEED |
         MASK_COLLISION|
         MASK_SPRITE|
+        MASK_COOLDOWN|
          team);
     position_c[e]            = pos;
     unit_c[e]                = ARCHER;
-    health_c[e]              = 60;
-    damage_c[e]              = 1;
-    range_c[e]               = 120.0f;
+    health_c[e]              = 50;
+    max_health_c[e]          = 50;
+    damage_c[e]              = 6;
+    range_c[e]               = 90.0f;
     speed_c[e]               = 1.2f;
     collision_c[e].radius    = 8.0f;
     sprite_c[e].texture      = archerSprite;
+    cooldown_c[e]            = (Cooldown){ .interval = 1.4f, .remaining = 0.0f };
     return e;
 }

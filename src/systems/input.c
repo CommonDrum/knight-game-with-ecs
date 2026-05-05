@@ -12,13 +12,13 @@ void input_system(void)
         chosen = ARCHER;
     if (IsKeyPressed(KEY_SPACE))
     {
-        switch (state)
+        switch (state_manager.pause)
         {
         case PAUSE:
-            state = PLAY;
+            state_manager.pause= PLAY;
             break;
         case PLAY:
-            state = PAUSE;
+            state_manager.pause= PAUSE;
             break;
         default:
             break;

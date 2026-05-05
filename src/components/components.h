@@ -37,3 +37,22 @@ extern UnitType unit_c[MAX_ENT];
 
 typedef struct {Texture2D texture;} Sprite;
 extern Sprite sprite_c[MAX_ENT];
+
+typedef struct { float interval; float remaining; } Cooldown;
+extern Cooldown cooldown_c[MAX_ENT];
+
+typedef struct {
+  Entity target;
+  Vector2 dir;
+  float speed;
+  int damage;
+  Mask team;
+  float lifetime;
+} Projectile;
+extern Projectile projectile_c[MAX_ENT];
+
+extern float flash_c[MAX_ENT];
+extern Health max_health_c[MAX_ENT];
+
+void trigger_hit_flash(Entity e);
+void trigger_shake(float magnitude);

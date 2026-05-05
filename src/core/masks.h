@@ -12,3 +12,5 @@
 #define MASK_COLLISION (1ULL << 8)
 #define MASK_GRID     (1ULL << 9)
 #define MASK_SPRITE     (1ULL << 10)
+#define MASK_COOLDOWN   (1ULL << 11)
+#define MASK_PROJECTILE (1ULL << 12)
