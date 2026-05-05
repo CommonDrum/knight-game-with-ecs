@@ -5,11 +5,11 @@
 #include "core/state.h"
 
 #define ICON_SIZE 50
-#define GRID_SIZE_X 10
-#define GRID_SIZE_Y 6
-#define GRID_CELL_SIZE 64
+#define GRID_SIZE_X 24
+#define GRID_SIZE_Y 10
+#define GRID_CELL_SIZE 32
 #define UNIT_SIZE 32
-#define UNIT_SCALE 2.0f
+#define UNIT_SCALE 1.8f
 
 extern Vector2 highlightedField;
 
