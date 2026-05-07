@@ -1,5 +1,6 @@
 #pragma once
 #include "core/game.h"
+#include <stdio.h>
 
 extern bool edit_mode;
 

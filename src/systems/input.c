@@ -8,7 +8,10 @@
 void input_system(void)
 {
     if (IsKeyPressed(KEY_E))
+    {
         save_map("example.txt");
+        load_map("example.txt");
+    }
     if (IsKeyPressed(KEY_TWO))
         chosen = SWORD;
     if (IsKeyPressed(KEY_ONE))

@@ -1,9 +1,24 @@
 #include "core/utils.h"
 
-extern void load_map(char[])
-{
 
+
+extern void load_map(char* filename)
+{
+    FILE *fptr = fopen(filename, "r");
+
+    if (fptr == NULL) {
+        printf("Error: Could not open file\n");
+        return;
+    }
+
+    char line[500];
+    while (fgets(line, sizeof(line), fptr) != NULL) {
+        printf("Read: %s", line);
+    }
+
+    fclose(fptr);
 }
+
 extern void save_map(char* filename)
 {
     Mask req = MASK_POSITION | MASK_ENEMY | MASK_UNIT;
