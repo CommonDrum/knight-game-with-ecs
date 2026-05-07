@@ -1,12 +1,35 @@
 #include "core/utils.h"
 
 
-void parse_line(char* line)
+void parse_line(char* line, float* x, float* y, int* type)
 {
     char c = line[0];
+    int counter, i = 0;
     char word[100];
     while (c != '\0')
     {
+        if (counter = 0 && c == ':')
+        {
+            counter++;
+            i = 0;
+            x = atof(word);
+        }
+        if (counter = 1 && c == ':')
+        {
+            counter++;
+            i = 0;
+            y = atof(word);
+        }
+        if (counter = 2 && c == ':')
+        {
+            counter++;
+            i = 0;
+            type = atoi(word);
+        }
+
+        word[i] = c;
+        c = ++line;
+        i++;
     }
 }
 
