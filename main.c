@@ -46,9 +46,11 @@ void main_menu()
     GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Credits");
 }
 
+bool battle_inited = false;
+bool overworld_inited = false;
+
 void init_overworld()
 {
-    overworld_flag = true;
     Entity player = create_entity();
     add_component(player, MASK_PLAYER | MASK_POSITION | MASK_SPRITE| MASK_SPEED);
     position_c[player] = (Vector2){600, 300};
@@ -56,7 +58,6 @@ void init_overworld()
     sprite_c[player].texture = knightSprite;
 }
 
-bool battle_inited = false;
 
 void init_battle()
 {
@@ -88,8 +89,6 @@ int main(void)
 
     load_assets();
 
-    init_overworld();
-
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
@@ -112,6 +111,12 @@ int main(void)
         }
         else if (overworld_flag)
         {
+            if (!overworld_inited)
+            {
+                init_overworld();
+                overworld_inited = true;
+
+            }
             DrawTexturePro(
                 overWorldBg,
                 (Rectangle){ 0, 0, overWorldBg.width, overWorldBg.height },
@@ -120,7 +125,7 @@ int main(void)
         }
         else
         {
-            if (battle_inited){
+            if (!battle_inited){
                 init_battle();
                 battle_inited = true;
             }
