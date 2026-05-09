@@ -11,7 +11,7 @@ Entity spawn_knight(Vector2 pos, Mask team)
         MASK_DAMAGE | MASK_RANGE | MASK_SPEED | MASK_COLLISION |
         MASK_SPRITE | MASK_COOLDOWN | team);
     position_c[e]            = pos;
-    unit_c[e]                = SWORD;
+    unit_c[e]                = KNIGHT;
     health_c[e]              = 140;
     max_health_c[e]          = 140;
     damage_c[e]              = 18;

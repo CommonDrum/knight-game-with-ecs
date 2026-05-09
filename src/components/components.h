@@ -24,7 +24,7 @@ extern Collision collision_c[MAX_ENT];
 
 typedef enum
 {
-  SWORD,
+  KNIGHT,
   ARCHER,
   HORSE,
   CROSSBOW,

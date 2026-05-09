@@ -10,10 +10,13 @@ void input_system(void)
     if (IsKeyPressed(KEY_E))
     {
         save_map("example.txt");
+    }
+    if (IsKeyPressed(KEY_L))
+    {
         load_map("example.txt");
     }
     if (IsKeyPressed(KEY_TWO))
-        chosen = SWORD;
+        chosen = KNIGHT;
     if (IsKeyPressed(KEY_ONE))
         chosen = ARCHER;
     if (IsKeyPressed(KEY_SPACE))
@@ -39,7 +42,7 @@ void input_system(void)
 
         switch (chosen)
         {
-        case SWORD:  spawn_knight(highlightedField, mask); break;
+        case KNIGHT:  spawn_knight(highlightedField, mask); break;
         case ARCHER: spawn_archer(highlightedField, mask); break;
         default: break;
         }
