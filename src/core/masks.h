@@ -14,3 +14,4 @@
 #define MASK_SPRITE     (1ULL << 10)
 #define MASK_COOLDOWN   (1ULL << 11)
 #define MASK_PROJECTILE (1ULL << 12)
+#define MASK_PLAYER (1ULL << 13)

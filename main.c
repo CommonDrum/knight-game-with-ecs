@@ -1,4 +1,6 @@
+#include "core/state.h"
 #include "raylib.h"
+#include <stdbool.h>
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #define RAYGUI_IMPLEMENTATION
@@ -14,6 +16,7 @@
 #include "core/assets.h"
 
 bool menu_flag = true;
+bool overworld_flag = false;
 
 void main_menu()
 {
@@ -34,9 +37,38 @@ void main_menu()
 
     GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
 
-    if (GuiButton((Rectangle){ x, y + 0 * (bh + gap), bw, bh }, "New Game")) menu_flag = false;
-    GuiButton((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, "Settings");
+    if (GuiButton((Rectangle){ x, y + 0 * (bh + gap), bw, bh }, "New Game")) {
+        menu_flag = false;
+        overworld_flag = true;
+    }
+    if (GuiButton((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, "Settings")) {
+    }
     GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Credits");
+}
+
+void init_overworld()
+{
+    overworld_flag = true;
+    Entity player = create_entity();
+    add_component(player, MASK_PLAYER | MASK_POSITION | MASK_SPRITE| MASK_SPEED);
+    position_c[player] = (Vector2){600, 300};
+    speed_c[player] = 10.f;
+    sprite_c[player].texture = knightSprite;
+}
+
+bool battle_inited = false;
+
+void init_battle()
+{
+    float grid_w = GRID_SIZE_X * GRID_CELL_SIZE;
+       float grid_h = GRID_SIZE_Y * GRID_CELL_SIZE;
+       float grid_gap = 80.0f;
+
+       Vector2 gridPos  = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
+       Vector2 gridPosE = { camera.target.x - grid_w / 2, camera.target.y - grid_gap / 2 - grid_h };
+
+       spawn_grid(gridPos);
+       spawn_grid(gridPosE);
 }
 
 
@@ -54,17 +86,9 @@ int main(void)
     camera.rotation = 0.0f;
     camera.zoom = 1.0f;
 
-    float grid_w = GRID_SIZE_X * GRID_CELL_SIZE;
-    float grid_h = GRID_SIZE_Y * GRID_CELL_SIZE;
-    float grid_gap = 80.0f;
-
-    Vector2 gridPos  = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
-    Vector2 gridPosE = { camera.target.x - grid_w / 2, camera.target.y - grid_gap / 2 - grid_h };
-
-    spawn_grid(gridPos);
-    spawn_grid(gridPosE);
-
     load_assets();
+
+    init_overworld();
 
     SetTargetFPS(60);
     while (!WindowShouldClose())
@@ -86,19 +110,30 @@ int main(void)
         {
             main_menu();
         }
+        else if (overworld_flag)
+        {
+            DrawTexturePro(
+                overWorldBg,
+                (Rectangle){ 0, 0, overWorldBg.width, overWorldBg.height },
+                (Rectangle){ 0, 0, GetScreenWidth(), GetScreenHeight() },
+                (Vector2){ 0, 0 }, 0.0f, WHITE);
+        }
         else
         {
+            if (battle_inited){
+                init_battle();
+                battle_inited = true;
+            }
             DrawTexturePro(
                 battlefieldBg,
                 (Rectangle){ 0, 0, battlefieldBg.width, battlefieldBg.height },
                 (Rectangle){ 0, 0, GetScreenWidth(), GetScreenHeight() },
                 (Vector2){ 0, 0 }, 0.0f, WHITE);
-
-            BeginMode2D(camera);
-            run_draw_systems();
-            EndMode2D();
         }
 
+        BeginMode2D(camera);
+        run_draw_systems();
+        EndMode2D();
         EndDrawing();
     }
 

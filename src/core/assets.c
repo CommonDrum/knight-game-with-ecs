@@ -1,9 +1,11 @@
 #include "assets.h"
+#include <raylib.h>
 
 Texture2D archerSprite;
 Texture2D knightSprite;
 Texture2D mainMenuBg;
 Texture2D battlefieldBg;
+Texture2D overWorldBg;
 
 void load_assets()
 {
@@ -25,5 +27,10 @@ void load_assets()
     image = LoadImage("assets/battlefield.png");
     battlefieldBg = LoadTextureFromImage(image);
     SetTextureFilter(battlefieldBg, TEXTURE_FILTER_POINT);
+    UnloadImage(image);
+
+    image = LoadImage("assets/over_world.png");
+    overWorldBg = LoadTextureFromImage(image);
+    SetTextureFilter(overWorldBg, TEXTURE_FILTER_POINT);
     UnloadImage(image);
 }
