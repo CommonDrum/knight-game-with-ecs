@@ -1,0 +1,578 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/main.o",
+      "main.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/main.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/main.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/collision.o",
+      "src/components/collision.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/collision.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/collision.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/damage.o",
+      "src/components/damage.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/damage.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/damage.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/health.o",
+      "src/components/health.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/health.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/health.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/position.o",
+      "src/components/position.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/position.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/position.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/range.o",
+      "src/components/range.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/range.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/range.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/speed.o",
+      "src/components/speed.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/speed.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/speed.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/unit.o",
+      "src/components/unit.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/unit.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/unit.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/grid.o",
+      "src/components/grid.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/grid.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/grid.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/sprite.o",
+      "src/components/sprite.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/sprite.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/sprite.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/cooldown.o",
+      "src/components/cooldown.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/cooldown.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/cooldown.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/flash.o",
+      "src/components/flash.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/flash.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/flash.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/max_health.o",
+      "src/components/max_health.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/max_health.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/max_health.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/components/projectile.o",
+      "src/components/projectile.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/components/projectile.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/components/projectile.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/core/ecs.o",
+      "src/core/ecs.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/core/ecs.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/core/ecs.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/core/assets.o",
+      "src/core/assets.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/core/assets.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/core/assets.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/core/game.o",
+      "src/core/game.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/core/game.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/core/game.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/core/utils.o",
+      "src/core/utils.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/core/utils.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/core/utils.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/grid_prefab.o",
+      "src/prefabs/grid_prefab.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/grid_prefab.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/grid_prefab.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/archer_prefab.o",
+      "src/prefabs/archer_prefab.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/archer_prefab.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/archer_prefab.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/crossbow_prefab.o",
+      "src/prefabs/crossbow_prefab.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/crossbow_prefab.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/crossbow_prefab.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/horseman.o",
+      "src/prefabs/horseman.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/horseman.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/horseman.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/knight_prefab.o",
+      "src/prefabs/knight_prefab.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/knight_prefab.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/knight_prefab.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/prefabs/pike_prefab.o",
+      "src/prefabs/pike_prefab.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/prefabs/pike_prefab.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/prefabs/pike_prefab.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/health.o",
+      "src/systems/health.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/health.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/health.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/grid.o",
+      "src/systems/grid.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/grid.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/grid.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/ai.o",
+      "src/systems/ai.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/ai.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/ai.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/collision.o",
+      "src/systems/collision.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/collision.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/collision.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/draw_sprites.o",
+      "src/systems/draw_sprites.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/draw_sprites.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/draw_sprites.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/fight.o",
+      "src/systems/fight.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/fight.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/fight.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/helthbar.o",
+      "src/systems/helthbar.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/helthbar.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/helthbar.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/input.o",
+      "src/systems/input.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/input.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/input.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/projectile.o",
+      "src/systems/projectile.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/projectile.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/projectile.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/registry.o",
+      "src/systems/registry.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/registry.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/registry.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/systems/shake.o",
+      "src/systems/shake.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/systems/shake.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/systems/shake.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-Wextra",
+      "-I./src",
+      "-I./lib",
+      "-c",
+      "-o",
+      "build/src/maps/easy.o",
+      "src/maps/easy.c"
+    ],
+    "directory": "/home/ubuntu/Dev/mech-blade",
+    "file": "/home/ubuntu/Dev/mech-blade/src/maps/easy.c",
+    "output": "/home/ubuntu/Dev/mech-blade/build/src/maps/easy.o"
+  }
+]
