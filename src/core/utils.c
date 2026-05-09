@@ -56,7 +56,6 @@ extern void load_map(char* filename)
         printf("Error: Could not open file\n");
         return;
     }
-    float  x,y;
 
     char line[500];
     while (fgets(line, sizeof(line), fptr) != NULL) {
