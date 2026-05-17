@@ -10,3 +10,5 @@ UnitType chosen = ARCHER;
 Camera2D camera;
 
 StateManager state_manager = {MENU, PAUSE};
+
+int enemy_count = 0;

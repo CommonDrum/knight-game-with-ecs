@@ -15,4 +15,5 @@ void sprite_system(int e);
 void projectile_system(int e);
 void draw_projectile_system(int e);
 void shake_system(void);
+void check_enemies_system(void);
 extern Vector2 camera_base_offset;

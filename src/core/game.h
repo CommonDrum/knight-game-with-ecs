@@ -21,3 +21,5 @@ extern UnitType chosen;
 extern Camera2D camera;
 
 extern StateManager state_manager;
+
+extern int enemy_count;

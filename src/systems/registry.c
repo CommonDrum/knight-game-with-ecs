@@ -17,4 +17,5 @@ void systems_init(void)
 
     register_global_system(input_system);
     register_global_system(shake_system);
+    register_global_system(check_enemies_system);
 }

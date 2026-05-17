@@ -1,6 +1,9 @@
 #include "core/state.h"
+#include "core/utils.h"
 #include "raylib.h"
 #include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #define RAYGUI_IMPLEMENTATION
@@ -16,7 +19,8 @@
 #include "core/assets.h"
 
 bool menu_flag = true;
-bool overworld_flag = false;
+bool powerup_menu = false;
+int level = 1;
 
 void main_menu()
 {
@@ -39,11 +43,15 @@ void main_menu()
 
     if (GuiButton((Rectangle){ x, y + 0 * (bh + gap), bw, bh }, "New Game")) {
         menu_flag = false;
-        overworld_flag = true;
+        powerup_menu = true;
     }
     if (GuiButton((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, "Settings")) {
     }
     GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Credits");
+}
+
+void power_up_menu(){
+
 }
 
 bool battle_inited = false;
@@ -70,6 +78,8 @@ void init_battle()
 
        spawn_grid(gridPos);
        spawn_grid(gridPosE);
+
+       load_map("easy_1.txt");
 }
 
 
@@ -109,25 +119,23 @@ int main(void)
         {
             main_menu();
         }
-        else if (overworld_flag)
-        {
-            if (!overworld_inited)
-            {
-                init_overworld();
-                overworld_inited = true;
-
-            }
-            DrawTexturePro(
-                overWorldBg,
-                (Rectangle){ 0, 0, overWorldBg.width, overWorldBg.height },
-                (Rectangle){ 0, 0, GetScreenWidth(), GetScreenHeight() },
-                (Vector2){ 0, 0 }, 0.0f, WHITE);
-        }
         else
         {
             if (!battle_inited){
                 init_battle();
                 battle_inited = true;
+            }
+            if (enemy_count == 0)
+            {
+                char name[100];
+                char* levell;
+                sprintf(levell, "%d", level);
+                strcpy(name, "easy_");
+                strcat(name, levell);
+                strcat(name, ".txt");
+                //get_back_troops();
+                load_map(name);
+
             }
             DrawTexturePro(
                 battlefieldBg,
