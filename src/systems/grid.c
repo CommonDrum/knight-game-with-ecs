@@ -16,6 +16,8 @@ void draw_grid_system(int e)
     Vector2 main_pos = position_c[e];
     Vector2 mouse = GetScreenToWorld2D(GetMousePosition(), camera);
 
+    highlightedField = (Vector2){0, 0};
+
     for (int r = 0; r <= GRID_SIZE_Y; r++)
     {
         for (int c = 0; c <= GRID_SIZE_X; c++)

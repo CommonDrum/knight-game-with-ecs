@@ -27,6 +27,7 @@ extern Camera2D camera;
 extern StateManager state_manager;
 
 extern int enemy_count;
+extern int ally_count;
 
 extern Screen screen;
 extern Difficulty current_difficulty;
@@ -37,3 +38,4 @@ extern int reward_picks_remaining;
 extern int map_pool[MAPS_PER_DIFFICULTY];
 extern int map_pool_cursor;
 extern bool battle_active;
+extern bool combat_running;

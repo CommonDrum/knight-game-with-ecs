@@ -29,4 +29,5 @@ typedef enum {
     SCREEN_PREBATTLE,
     SCREEN_BATTLE,
     SCREEN_VICTORY,
+    SCREEN_DEFEAT,
 } Screen;

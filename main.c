@@ -22,7 +22,7 @@
 
 #define STARTING_KNIGHTS 3
 #define STARTING_ARCHERS 2
-#define REWARD_PICKS     2
+#define REWARD_PICKS     5
 
 static const char* difficulty_name(Difficulty d)
 {
@@ -141,10 +141,31 @@ void battle_screen(void)
              crew_knights, crew_archers);
     GuiLabel((Rectangle){ sw * 0.02f, sh * 0.02f, sw * 0.5f, sh * 0.04f }, hud);
 
+    if (!combat_running) {
+        float bw = sw * 0.18f;
+        float bh = sh * 0.07f;
+        float x = (sw - bw) / 2.0f;
+        float y = sh - bh - sh * 0.04f;
+        GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
+        if (GuiButton((Rectangle){ x, y, bw, bh }, "FIGHT!")) {
+            combat_running = true;
+        }
+        return;
+    }
+
+    if (battle_active && ally_count == 0) {
+        reset_entities();
+        battle_active = false;
+        combat_running = false;
+        screen = SCREEN_DEFEAT;
+        return;
+    }
+
     if (battle_active && enemy_count == 0) {
         collect_survivors_into_crew();
         reset_entities();
         battle_active = false;
+        combat_running = false;
         battles_completed_in_difficulty++;
 
         if (battles_completed_in_difficulty >= BATTLES_PER_DIFFICULTY) {
@@ -158,6 +179,35 @@ void battle_screen(void)
         }
         reward_picks_remaining = REWARD_PICKS;
         screen = SCREEN_PREBATTLE;
+    }
+}
+
+void defeat_screen(void)
+{
+    int sw = GetScreenWidth();
+    int sh = GetScreenHeight();
+
+    DrawRectangle(0, 0, sw, sh, (Color){20, 5, 5, 255});
+
+    float bw = sw * 0.25f;
+    float bh = sh * 0.08f;
+    float gap = bh * 0.4f;
+    float x = (sw - bw) / 2.0f;
+    float y = sh * 0.35f;
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.5f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xCC2222FF);
+    GuiLabel((Rectangle){ x, y, bw, bh }, "DEFEAT");
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xEEEEEEFF);
+    if (GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Main Menu")) {
+        reset_entities();
+        crew_knights = 0;
+        crew_archers = 0;
+        current_difficulty = DIFF_EASY;
+        battles_completed_in_difficulty = 0;
+        screen = SCREEN_MAIN_MENU;
     }
 }
 
@@ -219,7 +269,7 @@ int main(void)
             camera.zoom = GetScreenHeight() / 1080.0f;
         }
         run_global_systems();
-        if (screen == SCREEN_BATTLE) {
+        if (screen == SCREEN_BATTLE && combat_running) {
             run_update_systems();
         }
 
@@ -231,6 +281,7 @@ int main(void)
             case SCREEN_PREBATTLE: prebattle_screen(); break;
             case SCREEN_BATTLE:    battle_screen();    break;
             case SCREEN_VICTORY:   victory_screen();   break;
+            case SCREEN_DEFEAT:    defeat_screen();    break;
         }
 
         if (screen == SCREEN_BATTLE) {

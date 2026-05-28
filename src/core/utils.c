@@ -146,15 +146,12 @@ void start_battle(void)
     reset_entities();
 
     float grid_w = GRID_SIZE_X * GRID_CELL_SIZE;
-    float grid_h = GRID_SIZE_Y * GRID_CELL_SIZE;
     float grid_gap = 80.0f;
 
-    Vector2 gridPos  = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
-    Vector2 gridPosE = { camera.target.x - grid_w / 2, camera.target.y - grid_gap / 2 - grid_h };
-
+    Vector2 gridPos = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
     spawn_grid(gridPos);
-    spawn_grid(gridPosE);
 
     load_next_battle_map();
     battle_active = true;
+    combat_running = false;
 }
