@@ -24,6 +24,7 @@ extern int registered_update;
 
 Entity create_entity(void);
 void destroy_entity(Entity e);
+void reset_entities(void);
 
 void add_component(Entity e, Mask m);
 void remove_component(Entity e, Mask m);

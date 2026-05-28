@@ -1,4 +1,5 @@
 #include "core/ecs.h"
+#include <string.h>
 
 System *draw_systems[MAX_SYS];
 System *update_systems[MAX_SYS];
@@ -25,6 +26,12 @@ Entity create_entity(void)
 void destroy_entity(Entity e)
 {
     entities[e] = 0;
+}
+
+void reset_entities(void)
+{
+    memset(entities, 0, sizeof(entities));
+    entity_counter = 0;
 }
 
 void add_component(Entity e, Mask m)

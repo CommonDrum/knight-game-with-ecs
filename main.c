@@ -3,7 +3,9 @@
 #include "raylib.h"
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #define RAYGUI_IMPLEMENTATION
@@ -18,11 +20,21 @@
 #include "prefabs/prefabs.h"
 #include "core/assets.h"
 
-bool menu_flag = true;
-bool powerup_menu = false;
-int level = 1;
+#define STARTING_KNIGHTS 3
+#define STARTING_ARCHERS 2
+#define REWARD_PICKS     2
 
-void main_menu()
+static const char* difficulty_name(Difficulty d)
+{
+    switch (d) {
+        case DIFF_EASY: return "EASY";
+        case DIFF_MID:  return "MID";
+        case DIFF_HARD: return "HARD";
+        default:        return "?";
+    }
+}
+
+void main_menu(void)
 {
     int sw = GetScreenWidth();
     int sh = GetScreenHeight();
@@ -42,51 +54,148 @@ void main_menu()
     GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
 
     if (GuiButton((Rectangle){ x, y + 0 * (bh + gap), bw, bh }, "New Game")) {
-        menu_flag = false;
-        powerup_menu = true;
+        current_difficulty = DIFF_EASY;
+        battles_completed_in_difficulty = 0;
+        crew_knights = STARTING_KNIGHTS;
+        crew_archers = STARTING_ARCHERS;
+        shuffle_map_pool();
+        reward_picks_remaining = REWARD_PICKS;
+        screen = SCREEN_PREBATTLE;
     }
     if (GuiButton((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, "Settings")) {
     }
     GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Credits");
 }
 
-void power_up_menu(){
-
-}
-
-bool battle_inited = false;
-bool overworld_inited = false;
-
-void init_overworld()
+void prebattle_screen(void)
 {
-    Entity player = create_entity();
-    add_component(player, MASK_PLAYER | MASK_POSITION | MASK_SPRITE| MASK_SPEED);
-    position_c[player] = (Vector2){600, 300};
-    speed_c[player] = 10.f;
-    sprite_c[player].texture = knightSprite;
+    int sw = GetScreenWidth();
+    int sh = GetScreenHeight();
+
+    DrawRectangle(0, 0, sw, sh, (Color){20, 20, 30, 255});
+
+    float bw = sw * 0.25f;
+    float bh = sh * 0.08f;
+    float gap = bh * 0.4f;
+    float x = (sw - bw) / 2.0f;
+    float y = sh * 0.15f;
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xEEEEEEFF);
+
+    char header[128];
+    snprintf(header, sizeof(header), "%s   -   Battle %d / %d",
+             difficulty_name(current_difficulty),
+             battles_completed_in_difficulty + 1,
+             BATTLES_PER_DIFFICULTY);
+    GuiLabel((Rectangle){ x, y, bw, bh }, header);
+
+    char crew_line[128];
+    snprintf(crew_line, sizeof(crew_line), "Crew  -  Knights: %d   Archers: %d",
+             crew_knights, crew_archers);
+    GuiLabel((Rectangle){ x, y + 1 * (bh + gap), bw, bh }, crew_line);
+
+    char picks_line[64];
+    snprintf(picks_line, sizeof(picks_line), "Reward picks left: %d",
+             reward_picks_remaining);
+    GuiLabel((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, picks_line);
+
+    bool picks_disabled = (reward_picks_remaining <= 0);
+    if (picks_disabled) GuiSetState(STATE_DISABLED);
+    if (GuiButton((Rectangle){ x, y + 3 * (bh + gap), bw, bh }, "+1 Knight")) {
+        crew_knights++;
+        reward_picks_remaining--;
+    }
+    if (GuiButton((Rectangle){ x, y + 4 * (bh + gap), bw, bh }, "+1 Archer")) {
+        crew_archers++;
+        reward_picks_remaining--;
+    }
+    if (picks_disabled) GuiSetState(STATE_NORMAL);
+
+    bool start_disabled = (reward_picks_remaining > 0);
+    if (start_disabled) GuiSetState(STATE_DISABLED);
+    if (GuiButton((Rectangle){ x, y + 5 * (bh + gap), bw, bh }, "Start Battle")) {
+        start_battle();
+        screen = SCREEN_BATTLE;
+    }
+    if (start_disabled) GuiSetState(STATE_NORMAL);
 }
 
-
-void init_battle()
+void battle_screen(void)
 {
-    float grid_w = GRID_SIZE_X * GRID_CELL_SIZE;
-       float grid_h = GRID_SIZE_Y * GRID_CELL_SIZE;
-       float grid_gap = 80.0f;
+    DrawTexturePro(
+        battlefieldBg,
+        (Rectangle){ 0, 0, battlefieldBg.width, battlefieldBg.height },
+        (Rectangle){ 0, 0, GetScreenWidth(), GetScreenHeight() },
+        (Vector2){ 0, 0 }, 0.0f, WHITE);
 
-       Vector2 gridPos  = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
-       Vector2 gridPosE = { camera.target.x - grid_w / 2, camera.target.y - grid_gap / 2 - grid_h };
+    int sw = GetScreenWidth();
+    int sh = GetScreenHeight();
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(sh * 0.025f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xFFFFFFFF);
+    char hud[128];
+    snprintf(hud, sizeof(hud), "%s  Battle %d/%d   Crew K:%d A:%d",
+             difficulty_name(current_difficulty),
+             battles_completed_in_difficulty + 1,
+             BATTLES_PER_DIFFICULTY,
+             crew_knights, crew_archers);
+    GuiLabel((Rectangle){ sw * 0.02f, sh * 0.02f, sw * 0.5f, sh * 0.04f }, hud);
 
-       spawn_grid(gridPos);
-       spawn_grid(gridPosE);
+    if (battle_active && enemy_count == 0) {
+        collect_survivors_into_crew();
+        reset_entities();
+        battle_active = false;
+        battles_completed_in_difficulty++;
 
-       load_map("easy_1.txt");
+        if (battles_completed_in_difficulty >= BATTLES_PER_DIFFICULTY) {
+            battles_completed_in_difficulty = 0;
+            current_difficulty++;
+            if (current_difficulty == DIFF_DONE) {
+                screen = SCREEN_VICTORY;
+                return;
+            }
+            shuffle_map_pool();
+        }
+        reward_picks_remaining = REWARD_PICKS;
+        screen = SCREEN_PREBATTLE;
+    }
 }
 
+void victory_screen(void)
+{
+    int sw = GetScreenWidth();
+    int sh = GetScreenHeight();
+
+    DrawRectangle(0, 0, sw, sh, (Color){10, 10, 20, 255});
+
+    float bw = sw * 0.25f;
+    float bh = sh * 0.08f;
+    float gap = bh * 0.4f;
+    float x = (sw - bw) / 2.0f;
+    float y = sh * 0.35f;
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.5f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xFFD700FF);
+    GuiLabel((Rectangle){ x, y, bw, bh }, "VICTORY!");
+
+    GuiSetStyle(DEFAULT, TEXT_SIZE, (int)(bh * 0.4f));
+    GuiSetStyle(DEFAULT, TEXT_COLOR_NORMAL, 0xEEEEEEFF);
+    if (GuiButton((Rectangle){ x, y + 2 * (bh + gap), bw, bh }, "Main Menu")) {
+        reset_entities();
+        crew_knights = 0;
+        crew_archers = 0;
+        current_difficulty = DIFF_EASY;
+        battles_completed_in_difficulty = 0;
+        screen = SCREEN_MAIN_MENU;
+    }
+}
 
 int main(void)
 {
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
+
+    srand((unsigned)time(NULL));
 
     systems_init();
 
@@ -110,43 +219,25 @@ int main(void)
             camera.zoom = GetScreenHeight() / 1080.0f;
         }
         run_global_systems();
-        run_update_systems();
+        if (screen == SCREEN_BATTLE) {
+            run_update_systems();
+        }
 
         BeginDrawing();
         ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
 
-        if (menu_flag)
-        {
-            main_menu();
-        }
-        else
-        {
-            if (!battle_inited){
-                init_battle();
-                battle_inited = true;
-            }
-            if (enemy_count == 0)
-            {
-                char name[100];
-                char* levell;
-                sprintf(levell, "%d", level);
-                strcpy(name, "easy_");
-                strcat(name, levell);
-                strcat(name, ".txt");
-                //get_back_troops();
-                load_map(name);
-
-            }
-            DrawTexturePro(
-                battlefieldBg,
-                (Rectangle){ 0, 0, battlefieldBg.width, battlefieldBg.height },
-                (Rectangle){ 0, 0, GetScreenWidth(), GetScreenHeight() },
-                (Vector2){ 0, 0 }, 0.0f, WHITE);
+        switch (screen) {
+            case SCREEN_MAIN_MENU: main_menu();        break;
+            case SCREEN_PREBATTLE: prebattle_screen(); break;
+            case SCREEN_BATTLE:    battle_screen();    break;
+            case SCREEN_VICTORY:   victory_screen();   break;
         }
 
-        BeginMode2D(camera);
-        run_draw_systems();
-        EndMode2D();
+        if (screen == SCREEN_BATTLE) {
+            BeginMode2D(camera);
+            run_draw_systems();
+            EndMode2D();
+        }
         EndDrawing();
     }
 

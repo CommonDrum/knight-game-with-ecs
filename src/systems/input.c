@@ -40,11 +40,24 @@ void input_system(void)
         Mask mask = MASK_ALLY;
         if (highlightedField.y < 400) mask = MASK_ENEMY;
 
-        switch (chosen)
+        if (mask == MASK_ALLY)
         {
-        case KNIGHT:  spawn_knight(highlightedField, mask); break;
-        case ARCHER: spawn_archer(highlightedField, mask); break;
-        default: break;
+            switch (chosen)
+            {
+            case KNIGHT:
+                if (crew_knights > 0) {
+                    spawn_knight(highlightedField, mask);
+                    crew_knights--;
+                }
+                break;
+            case ARCHER:
+                if (crew_archers > 0) {
+                    spawn_archer(highlightedField, mask);
+                    crew_archers--;
+                }
+                break;
+            default: break;
+            }
         }
     }
 }

@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "components/components.h"
 #include "prefabs/prefabs.h"
+#include "core/ecs.h"
+#include "core/masks.h"
 
 void parse_line(char* line, float* x, float* y, int* unit)
 {
@@ -87,4 +89,72 @@ extern void save_map(char* filename)
     }
 
     fclose(fptr);
+}
+
+const char* difficulty_prefix(Difficulty d)
+{
+    switch (d) {
+        case DIFF_EASY: return "easy";
+        case DIFF_MID:  return "mid";
+        case DIFF_HARD: return "hard";
+        default:        return "easy";
+    }
+}
+
+void shuffle_map_pool(void)
+{
+    for (int i = 0; i < MAPS_PER_DIFFICULTY; i++) {
+        map_pool[i] = i + 1;
+    }
+    for (int i = MAPS_PER_DIFFICULTY - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        int tmp = map_pool[i];
+        map_pool[i] = map_pool[j];
+        map_pool[j] = tmp;
+    }
+    map_pool_cursor = 0;
+}
+
+void load_next_battle_map(void)
+{
+    if (map_pool_cursor >= MAPS_PER_DIFFICULTY) {
+        map_pool_cursor = 0;
+    }
+    char name[64];
+    snprintf(name, sizeof(name), "%s_%d.txt",
+             difficulty_prefix(current_difficulty),
+             map_pool[map_pool_cursor++]);
+    load_map(name);
+}
+
+void collect_survivors_into_crew(void)
+{
+    Mask req = MASK_ALLY | MASK_UNIT | MASK_HEALTH;
+    for (int e = 0; e < entity_counter; e++) {
+        if ((entities[e] & req) == req && health_c[e] > 0) {
+            switch (unit_c[e]) {
+                case KNIGHT: crew_knights++; break;
+                case ARCHER: crew_archers++; break;
+                default: break;
+            }
+        }
+    }
+}
+
+void start_battle(void)
+{
+    reset_entities();
+
+    float grid_w = GRID_SIZE_X * GRID_CELL_SIZE;
+    float grid_h = GRID_SIZE_Y * GRID_CELL_SIZE;
+    float grid_gap = 80.0f;
+
+    Vector2 gridPos  = { camera.target.x - grid_w / 2, camera.target.y + grid_gap / 2 };
+    Vector2 gridPosE = { camera.target.x - grid_w / 2, camera.target.y - grid_gap / 2 - grid_h };
+
+    spawn_grid(gridPos);
+    spawn_grid(gridPosE);
+
+    load_next_battle_map();
+    battle_active = true;
 }
